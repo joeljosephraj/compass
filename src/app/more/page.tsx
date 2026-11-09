@@ -1,10 +1,9 @@
 import Link from "next/link";
 
 const LINKS = [
-  { href: "/calendar", title: "Calendar", desc: "The next two weeks, with classes, events, gym, Mass and study" },
-  { href: "/deadlines", title: "Deadlines", desc: "Coursework due dates, broken into steps" },
+  { href: "/calendar", title: "Calendar", desc: "The next two weeks, with classes, events, gym and Mass" },
   { href: "/checkin", title: "Evening check-in", desc: "Examen, class attendance and tomorrow's one thing" },
-  { href: "/settings", title: "Setup", desc: "Calendars, classes, prayer practices, AI passcode and backups" },
+  { href: "/settings", title: "Setup", desc: "Calendars, classes, prayer practices and backups" },
 ];
 
 export default function More() {

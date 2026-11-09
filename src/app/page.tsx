@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { update, useAppState, useHydrated, useNow } from "@/lib/store";
-import { addDays, dayKey, fmtDay, fmtShortDay, fmtTime, logicalDay, relativeDue } from "@/lib/dates";
+import { addDays, dayKey, fmtDay, fmtTime, logicalDay, relativeDue } from "@/lib/dates";
 import { liturgicalDay } from "@/lib/liturgy";
 import { syncCalendars } from "@/lib/sync";
 import type { AppState, Deadline } from "@/lib/types";
@@ -74,12 +74,6 @@ export default function Today() {
   const open = state.deadlines.filter((d) => !d.done).sort((a, b) => a.due.localeCompare(b.due));
   const overdue = open.filter((d) => new Date(d.due) < now);
   const soon = open.filter((d) => new Date(d.due) >= now && new Date(d.due) <= weekAhead);
-  const weekKey = dayKey(addDays(day, 7));
-  const tracked = new Set(state.deadlines.map((d) => d.title.toLowerCase()));
-  const assessments = state.modules
-    .flatMap((m) => m.assessments.map((a) => ({ ...a, code: m.code })))
-    .filter((a) => a.due && a.due >= today && a.due <= weekKey && !tracked.has(a.title.toLowerCase()))
-    .sort((a, b) => a.due!.localeCompare(b.due!));
   const catchUp = state.catchUp.filter((c) => !c.done);
   const checkedIn = Boolean(state.checkins[today]);
   const focus = state.focus[today] ?? "";
@@ -205,21 +199,7 @@ export default function Today() {
             </Link>
           );
         })}
-        {assessments.map((a) => (
-          <Link href="/study" className="row" key={a.id} style={{ color: "inherit", textDecoration: "none" }}>
-            <div className="grow">
-              <div className="title">
-                {a.code}: {a.title}
-              </div>
-              <div className="meta">
-                {a.type}
-                {a.weight != null ? ` · ${a.weight}%` : ""}
-              </div>
-            </div>
-            <span className="pill warn">{a.due === today ? "Today" : fmtShortDay(new Date(a.due + "T12:00:00"))}</span>
-          </Link>
-        ))}
-        {overdue.length + soon.length + assessments.length === 0 && <div className="empty">Nothing due in the next 7 days.</div>}
+        {overdue.length + soon.length === 0 && <div className="empty">Nothing due in the next 7 days.</div>}
       </div>
 
       {catchUp.length > 0 && (

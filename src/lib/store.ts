@@ -35,10 +35,6 @@ export const DEFAULT_STATE: AppState = {
   habitLog: {},
   habitNotes: {},
   oneOffs: [],
-  modules: [],
-  studyPrefs: { weekdayHours: 4, weekendHours: 5, earliest: "09:00", latest: "22:00" },
-  tutorChat: [],
-  passcode: "",
 };
 
 let cache: AppState | null = null;
@@ -91,10 +87,6 @@ export function useHydrated(): boolean {
     () => true,
     () => false,
   );
-}
-
-export function readPasscode(): string {
-  return read().passcode ?? "";
 }
 
 export function getState(): AppState {

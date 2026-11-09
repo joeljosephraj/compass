@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DEADLINE_PATTERN, readPasscode, update, useAppState, useHydrated, useNow } from "@/lib/store";
+import { DEADLINE_PATTERN, update, useAppState, useHydrated, useNow } from "@/lib/store";
 import { relativeDue, uid } from "@/lib/dates";
 import type { CalEvent, Deadline } from "@/lib/types";
 
@@ -18,8 +18,6 @@ function patch(id: string, fn: (d: Deadline) => Deadline) {
 function DeadlineCard({ d, now }: { d: Deadline; now: Date }) {
   const [open, setOpen] = useState(false);
   const [stepText, setStepText] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
   const due = new Date(d.due);
   const late = !d.done && due < now;
   const urgent = !d.done && !late && due.getTime() - now.getTime() < 2 * 86400000;
@@ -28,28 +26,6 @@ function DeadlineCard({ d, now }: { d: Deadline; now: Date }) {
   const addStep = (text: string) => {
     if (!text.trim()) return;
     patch(d.id, (x) => ({ ...x, steps: [...x.steps, { id: uid(), text: text.trim(), done: false }] }));
-  };
-
-  const breakDown = async () => {
-    setBusy(true);
-    setErr("");
-    try {
-      const res = await fetch("/api/breakdown", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-compass-passcode": readPasscode() },
-        body: JSON.stringify({ title: d.title, course: d.course, due: due.toString() }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Something went wrong");
-      patch(d.id, (x) => ({
-        ...x,
-        steps: [...x.steps, ...(data.steps as string[]).map((t) => ({ id: uid(), text: t, done: false }))],
-      }));
-    } catch (e) {
-      setErr(e instanceof Error ? e.message : "Something went wrong");
-    } finally {
-      setBusy(false);
-    }
   };
 
   return (
@@ -123,11 +99,7 @@ function DeadlineCard({ d, now }: { d: Deadline; now: Date }) {
               Add
             </button>
           </form>
-          {err && <p className="small" style={{ color: "var(--bad)", marginTop: 6 }}>{err}</p>}
           <div className="btnrow" style={{ marginTop: 8 }}>
-            <button className="btn small" onClick={breakDown} disabled={busy}>
-              {busy ? "Thinking…" : "Suggest steps with AI"}
-            </button>
             <label className="btn small" style={{ position: "relative" }}>
               Move date
               <input

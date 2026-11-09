@@ -106,74 +106,6 @@ export interface OneOffEvent {
   location?: string;
 }
 
-export type TopicStatus = "todo" | "learning" | "done";
-
-export interface Topic {
-  id: string;
-  week: number | null;
-  title: string;
-  keyPoints: string[];
-  status: TopicStatus;
-}
-
-export interface Assessment {
-  id: string;
-  title: string;
-  type: string; // midterm, exam, assignment, quiz, lab, essay...
-  due: string | null; // YYYY-MM-DD
-  weight: number | null; // percent of module grade
-  notes?: string;
-}
-
-export interface StudyDoc {
-  id: string;
-  name: string;
-  kind: string; // slides, overview, notes, other
-  chars: number;
-  addedAt: string;
-}
-
-export interface Module {
-  id: string;
-  code: string;
-  name: string;
-  summary: string;
-  topics: Topic[];
-  assessments: Assessment[];
-  docs: StudyDoc[];
-}
-
-export interface StudyBlock {
-  id: string;
-  date: string; // YYYY-MM-DD
-  start: string; // HH:MM
-  end: string; // HH:MM
-  moduleCode: string;
-  topic: string;
-  activity: string;
-  done: boolean;
-}
-
-export interface StudyPlan {
-  createdAt: string;
-  summary: string;
-  priorities: string[];
-  blocks: StudyBlock[];
-}
-
-export interface StudyPrefs {
-  weekdayHours: number;
-  weekendHours: number;
-  earliest: string; // HH:MM
-  latest: string; // HH:MM
-}
-
-export interface ChatTurn {
-  role: "user" | "assistant";
-  text: string;
-  at: string;
-}
-
 export interface AppState {
   version: 1;
   name: string;
@@ -196,10 +128,4 @@ export interface AppState {
   habitLog: Record<string, Record<string, HabitMark>>;
   habitNotes: Record<string, Record<string, string>>;
   oneOffs: OneOffEvent[];
-  modules: Module[];
-  plan?: StudyPlan;
-  studyPrefs: StudyPrefs;
-  tutorChat: ChatTurn[];
-  /** Passcode for the AI features, matched against APP_PASSCODE on the server. */
-  passcode: string;
 }

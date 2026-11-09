@@ -4,7 +4,7 @@ import { eventsForDay, isLecture } from "./store";
 import { isPlanned } from "./habits";
 import { liturgicalDay } from "./liturgy";
 
-export type TimelineKind = "class" | "event" | "oneoff" | "habit" | "study";
+export type TimelineKind = "class" | "event" | "oneoff" | "habit";
 
 export interface TimelineItem {
   id: string;
@@ -14,7 +14,7 @@ export interface TimelineItem {
   start: Date;
   end: Date;
   allDay?: boolean;
-  /** habit id, study block id or one-off id, for ticking things off from the timeline */
+  /** habit id or one-off id, for ticking things off from the timeline */
   ref?: string;
 }
 
@@ -25,7 +25,7 @@ function at(day: Date, hhmm: string): Date {
   return d;
 }
 
-/** Everything happening on one day: calendar feeds, classes, one-off events, timed habits and study blocks. */
+/** Everything happening on one day: calendar feeds, classes, one-off events and timed habits. */
 export function buildTimeline(state: AppState, day: Date): TimelineItem[] {
   const key = dayKey(day);
   const items: TimelineItem[] = [];
@@ -63,27 +63,5 @@ export function buildTimeline(state: AppState, day: Date): TimelineItem[] {
     });
   }
 
-  for (const b of state.plan?.blocks.filter((b) => b.date === key) ?? []) {
-    items.push({
-      id: `study:${b.id}`,
-      kind: "study",
-      title: `${b.moduleCode}: ${b.topic}`,
-      detail: b.activity,
-      start: at(day, b.start),
-      end: at(day, b.end),
-      ref: b.id,
-    });
-  }
-
   return items.sort((a, b) => Number(Boolean(b.allDay)) - Number(Boolean(a.allDay)) || a.start.getTime() - b.start.getTime());
-}
-
-/** Busy times for the planner: everything except study blocks, as compact strings. */
-export function busyForPlanner(state: AppState, days: Date[]): { date: string; start: string; end: string; title: string }[] {
-  const hhmm = (d: Date) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
-  return days.flatMap((d) =>
-    buildTimeline(state, d)
-      .filter((i) => i.kind !== "study" && !i.allDay)
-      .map((i) => ({ date: dayKey(d), start: hhmm(i.start), end: hhmm(i.end), title: `${i.kind}: ${i.title}` })),
-  );
 }
