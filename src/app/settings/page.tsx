@@ -263,6 +263,20 @@ export default function Settings() {
         <button className="btn block">Add practice</button>
       </form>
 
+      <h2>AI features</h2>
+      <div className="card stack">
+        <label className="field">
+          Passcode (the APP_PASSCODE you set in Vercel)
+          <input
+            type="password"
+            value={state.passcode}
+            onChange={(e) => update((s) => ({ ...s, passcode: e.target.value }))}
+            autoComplete="current-password"
+          />
+        </label>
+        <p className="small muted">Used by the study planner, tutor and step suggestions. It stays on this device.</p>
+      </div>
+
       <h2>Your data</h2>
       <div className="card stack">
         <p className="small muted">

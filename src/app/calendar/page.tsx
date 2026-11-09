@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { eventsForDay, isLecture, useAppState, useHydrated, useNow } from "@/lib/store";
-import { addDays, fmtShortDay, fmtTime, logicalDay } from "@/lib/dates";
+import { useAppState, useHydrated, useNow } from "@/lib/store";
+import Timeline from "@/components/Timeline";
+import { addDays, fmtShortDay, logicalDay } from "@/lib/dates";
 import { liturgicalDay } from "@/lib/liturgy";
 import { syncCalendars } from "@/lib/sync";
 
@@ -72,7 +73,6 @@ export default function Calendar() {
       })()}
 
       {days.map((d) => {
-        const evs = eventsForDay(state, d);
         const lit = liturgicalDay(d);
         return (
           <section key={d.toISOString()}>
@@ -84,22 +84,7 @@ export default function Calendar() {
                 </span>
               )}
             </h2>
-            <div className="list">
-              {evs.map((e) => (
-                <div className="row" key={e.id}>
-                  <span className="time">{e.allDay ? "All day" : fmtTime(e.start)}</span>
-                  <div className="grow">
-                    <div className="title">{e.title}</div>
-                    <div className="meta">
-                      {feedName(e.feedId)}
-                      {e.location ? ` · ${e.location}` : ""}
-                    </div>
-                  </div>
-                  {isLecture(state, e) && <span className="pill">Class</span>}
-                </div>
-              ))}
-              {evs.length === 0 && <div className="empty small">Free</div>}
-            </div>
+            <Timeline day={d} now={now} compact={d.getTime() !== today.getTime()} />
           </section>
         );
       })}

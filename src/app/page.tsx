@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { eventsForDay, isLecture, update, useAppState, useHydrated, useNow } from "@/lib/store";
-import { addDays, dayKey, fmtDay, fmtTime, logicalDay, relativeDue } from "@/lib/dates";
+import { update, useAppState, useHydrated, useNow } from "@/lib/store";
+import { addDays, dayKey, fmtDay, fmtShortDay, fmtTime, logicalDay, relativeDue } from "@/lib/dates";
 import { liturgicalDay } from "@/lib/liturgy";
 import { syncCalendars } from "@/lib/sync";
 import type { AppState, Deadline } from "@/lib/types";
 import PracticeList from "@/components/PracticeList";
+import Timeline from "@/components/Timeline";
+import { buildTimeline } from "@/lib/timeline";
 import { importClaudeTasks, isOpen, setTaskStatus } from "@/lib/tasks";
 
 function greeting(h: number) {
@@ -65,15 +67,19 @@ export default function Today() {
   const day = logicalDay(now);
   const today = dayKey(day);
   const lit = liturgicalDay(day);
-  const events = eventsForDay(state, day);
-  const timed = events.filter((e) => !e.allDay);
-  const allDay = events.filter((e) => e.allDay);
-  const nextUp = timed.find((e) => new Date(e.end) > now);
+  const timeline = buildTimeline(state, day).filter((i) => !i.allDay);
+  const nextUp = timeline.find((i) => i.end > now);
 
   const weekAhead = addDays(now, 7);
   const open = state.deadlines.filter((d) => !d.done).sort((a, b) => a.due.localeCompare(b.due));
   const overdue = open.filter((d) => new Date(d.due) < now);
   const soon = open.filter((d) => new Date(d.due) >= now && new Date(d.due) <= weekAhead);
+  const weekKey = dayKey(addDays(day, 7));
+  const tracked = new Set(state.deadlines.map((d) => d.title.toLowerCase()));
+  const assessments = state.modules
+    .flatMap((m) => m.assessments.map((a) => ({ ...a, code: m.code })))
+    .filter((a) => a.due && a.due >= today && a.due <= weekKey && !tracked.has(a.title.toLowerCase()))
+    .sort((a, b) => a.due!.localeCompare(b.due!));
   const catchUp = state.catchUp.filter((c) => !c.done);
   const checkedIn = Boolean(state.checkins[today]);
   const focus = state.focus[today] ?? "";
@@ -138,36 +144,7 @@ export default function Today() {
       )}
 
       <h2>Schedule</h2>
-      <div className="list">
-        {allDay.map((e) => (
-          <div className="row" key={e.id}>
-            <span className="time">All day</span>
-            <div className="grow">
-              <div className="title">{e.title}</div>
-            </div>
-          </div>
-        ))}
-        {timed.map((e) => {
-          const past = new Date(e.end) < now;
-          const isNow = new Date(e.start) <= now && new Date(e.end) > now;
-          return (
-            <div className={`row${isNow ? " now" : ""}${past ? " past" : ""}`} key={e.id}>
-              <span className="time">{fmtTime(e.start)}</span>
-              <div className="grow">
-                <div className="title">{e.title}</div>
-                <div className="meta">
-                  {fmtTime(e.start)} to {fmtTime(e.end)}
-                  {e.location ? ` · ${e.location}` : ""}
-                </div>
-              </div>
-              {isNow && <span className="pill accent">Now</span>}
-              {!isNow && e === nextUp && <span className="pill">Next</span>}
-              {isLecture(state, e) && !past && !isNow && e !== nextUp && <span className="pill">Class</span>}
-            </div>
-          );
-        })}
-        {events.length === 0 && <div className="empty">Nothing scheduled today.</div>}
-      </div>
+      <Timeline day={day} now={now} />
 
       <h2 style={{ display: "flex", justifyContent: "space-between" }}>
         <span>Tasks</span>
@@ -228,7 +205,21 @@ export default function Today() {
             </Link>
           );
         })}
-        {overdue.length + soon.length === 0 && <div className="empty">Nothing due in the next 7 days.</div>}
+        {assessments.map((a) => (
+          <Link href="/study" className="row" key={a.id} style={{ color: "inherit", textDecoration: "none" }}>
+            <div className="grow">
+              <div className="title">
+                {a.code}: {a.title}
+              </div>
+              <div className="meta">
+                {a.type}
+                {a.weight != null ? ` · ${a.weight}%` : ""}
+              </div>
+            </div>
+            <span className="pill warn">{a.due === today ? "Today" : fmtShortDay(new Date(a.due + "T12:00:00"))}</span>
+          </Link>
+        ))}
+        {overdue.length + soon.length + assessments.length === 0 && <div className="empty">Nothing due in the next 7 days.</div>}
       </div>
 
       {catchUp.length > 0 && (
@@ -256,7 +247,7 @@ export default function Today() {
         </Link>
       )}
 
-      {nextUp && timed.length > 0 && <p className="muted small" style={{ marginTop: 18 }}>Next up: {nextUp.title} at {fmtTime(nextUp.start)}</p>}
+      {nextUp && <p className="muted small" style={{ marginTop: 18 }}>Next up: {nextUp.title} at {fmtTime(nextUp.start)}</p>}
     </>
   );
 }

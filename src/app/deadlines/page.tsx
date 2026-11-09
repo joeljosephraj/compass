@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DEADLINE_PATTERN, update, useAppState, useHydrated, useNow } from "@/lib/store";
+import { DEADLINE_PATTERN, readPasscode, update, useAppState, useHydrated, useNow } from "@/lib/store";
 import { relativeDue, uid } from "@/lib/dates";
 import type { CalEvent, Deadline } from "@/lib/types";
 
@@ -36,7 +36,7 @@ function DeadlineCard({ d, now }: { d: Deadline; now: Date }) {
     try {
       const res = await fetch("/api/breakdown", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-compass-passcode": readPasscode() },
         body: JSON.stringify({ title: d.title, course: d.course, due: due.toString() }),
       });
       const data = await res.json();

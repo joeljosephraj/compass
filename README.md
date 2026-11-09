@@ -12,6 +12,15 @@ A personal assistant web app for study, prayer and daily life. It installs to yo
 
 Data is stored on your device (browser storage). Use Setup, then Download backup, to keep a copy.
 
+## Study assistant and AI features
+
+The Study page reads your slides and module overviews on the device (PDF, PowerPoint, Word), sends only the text to Claude to be summarised into topics and assessments, then builds a two-week catch-up plan around your classes, gym, Mass and one-off events. The Ask box answers questions using excerpts from your own files and can reshuffle the plan.
+
+To turn the AI features on, add two environment variables in Vercel (Settings, Environment Variables) and redeploy:
+
+- `ANTHROPIC_API_KEY`: from https://console.anthropic.com (pay as you go; set a monthly limit there).
+- `APP_PASSCODE`: any passcode you choose. Enter the same one in the app under Study or Setup. Without it the AI routes refuse every request, so a stranger with your link can't spend your credit.
+
 ## Run it locally
 
 ```bash

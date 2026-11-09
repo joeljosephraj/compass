@@ -26,6 +26,19 @@ export const DEFAULT_STATE: AppState = {
   catchUp: [],
   tasks: [],
   claudeTaskIds: [],
+  habits: [
+    { id: "mass", name: "Mass", kind: "check", days: [0], time: "11:00", minutes: 60 },
+    { id: "gym", name: "Gym", kind: "check", days: [1, 3, 5], time: "18:00", minutes: 75 },
+    { id: "study", name: "Study", kind: "check", days: [] },
+    { id: "chastity", name: "Chastity", kind: "chastity", days: [], hideOnToday: true },
+  ],
+  habitLog: {},
+  habitNotes: {},
+  oneOffs: [],
+  modules: [],
+  studyPrefs: { weekdayHours: 4, weekendHours: 5, earliest: "09:00", latest: "22:00" },
+  tutorChat: [],
+  passcode: "",
 };
 
 let cache: AppState | null = null;
@@ -78,6 +91,14 @@ export function useHydrated(): boolean {
     () => true,
     () => false,
   );
+}
+
+export function readPasscode(): string {
+  return read().passcode ?? "";
+}
+
+export function getState(): AppState {
+  return read();
 }
 
 export function update(fn: (s: AppState) => AppState) {

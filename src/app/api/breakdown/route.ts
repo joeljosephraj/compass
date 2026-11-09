@@ -1,15 +1,15 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
+import { guard } from "@/lib/ai-server";
 
 const Plan = z.object({
   steps: z.array(z.string()).describe("5 to 8 small, concrete steps, each doable in one sitting of 25 to 90 minutes"),
 });
 
 export async function POST(request: Request) {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    return Response.json({ error: "AI breakdown isn't set up yet (no ANTHROPIC_API_KEY)." }, { status: 501 });
-  }
+  const blocked = guard(request);
+  if (blocked) return blocked;
 
   let body: { title?: string; course?: string; due?: string; notes?: string };
   try {

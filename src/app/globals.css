@@ -596,3 +596,146 @@ input[type="date"] {
   min-height: 44px;
   min-width: 0;
 }
+
+/* Habits */
+.strip {
+  display: flex;
+  gap: 3px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.strip .cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.strip .cell.good {
+  background: var(--good);
+  border-color: var(--good);
+}
+.strip .cell.bad {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+}
+.strip .cell.off {
+  opacity: 0.35;
+}
+.chastity .num {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.chastity .strip .cell {
+  width: 14px;
+  height: 14px;
+}
+.daychips {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.daychips button {
+  font: inherit;
+  font-weight: 600;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.daychips button.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+input[type="time"] {
+  min-width: 0;
+}
+
+/* Timeline */
+.tl-bar {
+  width: 4px;
+  align-self: stretch;
+  border-radius: 2px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+.tl-class .tl-bar {
+  background: var(--accent);
+}
+.tl-study .tl-bar {
+  background: var(--good);
+}
+.tl-habit .tl-bar {
+  background: var(--white);
+}
+.tl-oneoff .tl-bar,
+.tl-event .tl-bar {
+  background: var(--violet);
+}
+.row.done .title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* Study */
+.topic {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 0;
+  cursor: pointer;
+  font-size: 0.92rem;
+  border-bottom: 1px solid var(--border);
+}
+.topic .grow {
+  flex: 1;
+  min-width: 0;
+}
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bubble {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.bubble.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--bg);
+  border-bottom-right-radius: 4px;
+}
+.bubble.assistant {
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+}
+input[type="password"] {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+  width: 100%;
+  min-height: 38px;
+}
+.morelist .row {
+  color: inherit;
+  text-decoration: none;
+}
