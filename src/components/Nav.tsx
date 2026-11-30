@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAppState, useNow } from "@/lib/store";
+import { dayKey, logicalDay } from "@/lib/dates";
+import { showAdventTab } from "@/lib/advent";
 
 const TABS = [
   { href: "/", label: "Today", icon: "M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 100 8 4 4 0 000-8z", match: ["/"] },
@@ -11,11 +14,17 @@ const TABS = [
   { href: "/more", label: "More", icon: "M5 12h.01M12 12h.01M19 12h.01", match: ["/more", "/calendar", "/checkin", "/settings"] },
 ];
 
+// Shown from 30 Nov until hidden from the Advent tab (see src/lib/advent.ts).
+const ADVENT_TAB = { href: "/advent", label: "Advent", icon: "M9 10h6v11H9zM12 3c1.6 1.9 1.6 3.6 0 4.8-1.6-1.2-1.6-2.9 0-4.8z", match: ["/advent"] };
+
 export default function Nav() {
   const path = usePathname();
+  const state = useAppState();
+  const now = useNow();
+  const tabs = now && showAdventTab(state, dayKey(logicalDay(now))) ? [...TABS.slice(0, 4), ADVENT_TAB, TABS[4]] : TABS;
   return (
     <nav className="tabbar" aria-label="Main">
-      {TABS.map((t) => {
+      {tabs.map((t) => {
         const active = t.href === "/" ? path === "/" : t.match.some((m) => path.startsWith(m));
         return (
           <Link key={t.href} href={t.href} className={active ? "tab active" : "tab"} aria-current={active ? "page" : undefined}>

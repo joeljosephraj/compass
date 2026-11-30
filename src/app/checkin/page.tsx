@@ -5,11 +5,12 @@ import { eventsForDay, isLecture, update, useAppState, useHydrated, useNow } fro
 import { addDays, dayKey, fmtShortDay, fmtTime, fromDayKey, uid, logicalDay } from "@/lib/dates";
 import type { AppState, CheckIn } from "@/lib/types";
 import PracticeList, { practicesFor } from "@/components/PracticeList";
+import { isCheckedIn } from "@/lib/attendance";
 
 function streak(state: AppState, today: Date): number {
   let n = 0;
-  let d = state.checkins[dayKey(today)] ? today : addDays(today, -1);
-  while (state.checkins[dayKey(d)]) {
+  let d = isCheckedIn(state.checkins[dayKey(today)]) ? today : addDays(today, -1);
+  while (isCheckedIn(state.checkins[dayKey(d)])) {
     n++;
     d = addDays(d, -1);
   }
@@ -32,7 +33,9 @@ function CheckInForm({ state, now }: { state: AppState; now: Date }) {
     update((s) => {
       const tomorrowKey = dayKey(addDays(day, 1));
       // Every missed class goes on the catch-up list once; un-marking it removes it again.
-      const missedIds = new Set(Object.entries(attendance).filter(([, v]) => v === "missed").map(([k]) => k));
+      // Keep marks made elsewhere (the Advent tab) for classes this form doesn't list yet.
+      const merged = { ...s.checkins[key]?.attendance, ...attendance };
+      const missedIds = new Set(Object.entries(merged).filter(([, v]) => v === "missed").map(([k]) => k));
       const catchUp = s.catchUp.filter((c) => !(c.date === key && c.id.startsWith("cu:") && !missedIds.has(c.id.slice(3))));
       for (const ev of lectures) {
         if (missedIds.has(ev.id) && !catchUp.some((c) => c.id === `cu:${ev.id}`)) {
@@ -42,7 +45,7 @@ function CheckInForm({ state, now }: { state: AppState; now: Date }) {
       return {
         ...s,
         catchUp,
-        checkins: { ...s.checkins, [key]: { date: key, attendance, wentWell, fellShort, tomorrow, savedAt: new Date().toISOString() } },
+        checkins: { ...s.checkins, [key]: { date: key, attendance: merged, wentWell, fellShort, tomorrow, savedAt: new Date().toISOString() } },
         focus: tomorrow.trim() && !s.focus[tomorrowKey] ? { ...s.focus, [tomorrowKey]: tomorrow.trim() } : s.focus,
       };
     });
@@ -108,7 +111,7 @@ function CheckInForm({ state, now }: { state: AppState; now: Date }) {
       </div>
 
       <button className="btn primary block" style={{ marginTop: 16 }} onClick={save}>
-        {existing ? "Update check-in" : "Finish check-in"}
+        {isCheckedIn(existing) ? "Update check-in" : "Finish check-in"}
       </button>
       {saved && (
         <p className="small" style={{ color: "var(--good)", marginTop: 8, textAlign: "center" }}>

@@ -34,6 +34,7 @@ function TaskRow({ t, today }: { t: Task; today: string }) {
             {t.title}
           </span>
           <span className="pills" style={{ marginTop: 4 }}>
+            {t.mustDo === today && isOpen(t) && <span className="pill accent">Must-do today</span>}
             {t.status === "partial" && <span className="pill accent">Partly done</span>}
             {t.status === "skipped" && <span className="pill">Won&apos;t do</span>}
             {due && isOpen(t) && <span className={`pill ${due.tone}`}>{due.text}</span>}

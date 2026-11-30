@@ -35,6 +35,7 @@ export const DEFAULT_STATE: AppState = {
   habitLog: {},
   habitNotes: {},
   oneOffs: [],
+  advent: {},
 };
 
 let cache: AppState | null = null;

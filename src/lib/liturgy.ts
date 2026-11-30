@@ -35,7 +35,7 @@ export function easter(year: number): Date {
   return new Date(year, month - 1, day);
 }
 
-function firstSundayOfAdvent(year: number): Date {
+export function firstSundayOfAdvent(year: number): Date {
   const christmas = new Date(year, 11, 25);
   const dow = christmas.getDay();
   // Fourth Sunday of Advent is the Sunday before Christmas (or 7 days before if Christmas is a Sunday).

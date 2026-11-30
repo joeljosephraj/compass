@@ -1,0 +1,342 @@
+/* Advent tab only. Everything here is scoped to .advent, or to the page while .advent is on it. */
+
+.advent {
+  --accent: #5b2a86;
+  --accent-soft: #efe6f7;
+  --good: #5b2a86;
+  --good-soft: #efe6f7;
+  --rose: #c25a86;
+  --rose-soft: #f9e4ee;
+  --gold: #c99a2e;
+  --pine: #2f5e3d;
+  --pine-2: #3f7a50;
+  --hero-1: #3b1a5c;
+  --hero-2: #5b2a86;
+  --hero-text: #f6effb;
+  --surface: #fffdfb;
+  --border: #e7dcef;
+}
+
+@media (prefers-color-scheme: dark) {
+  .advent {
+    --accent: #c9a6f0;
+    --accent-soft: #2c2140;
+    --good: #c9a6f0;
+    --good-soft: #2c2140;
+    --rose: #f0a0c4;
+    --rose-soft: #3a2231;
+    --gold: #f0c766;
+    --pine: #2c5638;
+    --pine-2: #3b6d49;
+    --hero-1: #1c1029;
+    --hero-2: #33194d;
+    --hero-text: #f1e8f8;
+    --surface: #1e1a26;
+    --border: #352c44;
+  }
+}
+
+body:has(.advent) {
+  background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, #5b2a86 10%, var(--bg)) 0%, var(--bg) 70%) fixed;
+}
+@media (prefers-color-scheme: dark) {
+  body:has(.advent) {
+    background: radial-gradient(120% 60% at 50% 0%, #241635 0%, var(--bg) 70%) fixed;
+  }
+}
+body:has(.advent) .tab.active {
+  color: #7a3fb0;
+}
+@media (prefers-color-scheme: dark) {
+  body:has(.advent) .tab.active {
+    color: #c9a6f0;
+  }
+}
+
+.advent-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 18px 18px 20px;
+  text-align: center;
+  color: var(--hero-text);
+  background: linear-gradient(170deg, var(--hero-1), var(--hero-2));
+  box-shadow: 0 6px 24px rgba(59, 26, 92, 0.25);
+}
+.advent-hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: 1.8rem;
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+.advent-hero .eyebrow {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+.advent-hero blockquote {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  margin: 10px auto 0;
+  max-width: 30em;
+  opacity: 0.95;
+}
+.advent-hero cite {
+  display: block;
+  font-style: normal;
+  font-family: inherit;
+  font-size: 0.75rem;
+  margin-top: 4px;
+  opacity: 0.75;
+  letter-spacing: 0.04em;
+}
+.advent-hero .stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 8%, #fff9 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 72% 14%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 30%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 46%, #fff6 50%, transparent 51%),
+    radial-gradient(2px 2px at 92% 8%, #f0c766cc 50%, transparent 51%);
+}
+
+.wreath {
+  position: relative;
+  width: 220px;
+  max-width: 70%;
+  height: auto;
+  display: block;
+  margin: 0 auto 6px;
+}
+.wreath .wreath-ring {
+  fill: var(--pine);
+}
+.wreath .leaf {
+  fill: var(--pine-2);
+}
+.wreath .leaf.dark {
+  fill: var(--pine);
+}
+.wreath .berry {
+  fill: #c0392b;
+}
+.wreath .candle.violet {
+  fill: #7b3fb3;
+}
+.wreath .candle.rose {
+  fill: #e48bb3;
+}
+.wreath .wick {
+  stroke: #2a2230;
+  stroke-width: 1.5;
+}
+.wreath .flame {
+  fill: #ffd36b;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 2.4s ease-in-out infinite;
+}
+.wreath g:nth-child(odd) .flame {
+  animation-delay: -1.1s;
+}
+.wreath .glow {
+  fill: #ffd36b;
+  opacity: 0.22;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+  40% {
+    transform: scale(0.94, 1.06) rotate(-2deg);
+  }
+  70% {
+    transform: scale(1.03, 0.96) rotate(2deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wreath .flame {
+    animation: none;
+  }
+}
+
+/* The whole of Advent as rows of small candles */
+.daycandles {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 6px 3px;
+  margin-top: 14px;
+}
+.daycandle {
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 4px 0 2px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  color: var(--muted);
+  min-width: 0;
+}
+.daycandle:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.daycandle.sel {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.daycandle .flamebox {
+  height: 12px;
+  display: flex;
+  align-items: flex-end;
+}
+.daycandle .mini-flame {
+  width: 7px;
+  height: 11px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 70%, #fff3c4, #ffc94a 55%, #f08a24);
+  transform-origin: 50% 100%;
+  box-shadow: 0 0 6px #ffc94a88;
+}
+.daycandle .wax {
+  width: 9px;
+  height: 20px;
+  border-radius: 2px;
+  background: #8a55bd;
+  margin-top: 1px;
+}
+.daycandle.sunday .wax {
+  background: var(--rose);
+}
+.daycandle .dnum {
+  font-size: 0.66rem;
+  font-weight: 600;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.advent-day {
+  display: flex;
+  align-items: center;
+  margin-top: 14px;
+}
+.advent .progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin-top: 8px;
+}
+.advent .progress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #7b3fb3, var(--rose));
+  border-radius: 3px;
+  transition: width 0.3s;
+}
+
+.advent h2 {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.advent h2::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
+}
+
+.advent .promise {
+  flex-direction: column;
+  align-items: stretch;
+}
+.advent .promise-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.advent .promise.na .title {
+  color: var(--muted);
+}
+.advent .check:disabled {
+  cursor: default;
+  border-style: dashed;
+}
+.advent .check:disabled:checked {
+  border-style: solid;
+}
+.advent .sublist {
+  margin: 10px 0 2px 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.advent .subrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.advent .subrow .meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.advent .sublist .inline-add {
+  margin-top: 0;
+}
+.advent .pick {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.advent .private {
+  border-color: color-mix(in srgb, var(--rose) 40%, var(--border));
+  background: linear-gradient(180deg, var(--rose-soft), var(--surface) 70%);
+}
+
+.advent .times {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.advent .times input {
+  width: 100%;
+  min-width: 0;
+}
+
+.advent-foot {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+.advent .times .field {
+  min-width: 0;
+}
+.advent .promise.done .sublist .title {
+  text-decoration: none;
+  color: var(--text);
+}
+.advent .promise .sublist .subrow.done .title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
