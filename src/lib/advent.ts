@@ -7,8 +7,8 @@
  * class attendance) or, if nothing fits, is stored in the habit log under an "advent:" id. Nothing
  * lives in a separate Advent-only store, so a tick here shows up everywhere else and vice versa.
  *
- * To retire the tab: it drops out of the bottom bar by itself after ADVENT_END, and the More link
- * after ADVENT_LINK_UNTIL. To remove it for good, delete src/app/advent, this file,
+ * The tab appears from ADVENT_START and stays until you hide it (button on the tab; it can be
+ * brought back from More). To remove it for good, delete src/app/advent, this file,
  * src/components/AdventBanner.tsx and the ADVENT lines in Nav.tsx and More.
  */
 
@@ -20,15 +20,13 @@ import type { AdventSettings, AppState, CalEvent, Habit, HabitMark, Practice, Ta
 
 export const ADVENT_START = "2026-11-30";
 export const ADVENT_END = "2026-12-13";
-/** The tab stays reachable from More until then, so you can look back on the two weeks. */
-export const ADVENT_LINK_UNTIL = "2026-12-31";
 
 export function inAdventWindow(today: string) {
   return today >= ADVENT_START && today <= ADVENT_END;
 }
 
 export function showAdventTab(state: AppState, today: string) {
-  return inAdventWindow(today) && !state.advent.hidden;
+  return today >= ADVENT_START && !state.advent.hidden;
 }
 
 export function adventDays(): string[] {

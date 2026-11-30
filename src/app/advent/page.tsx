@@ -320,7 +320,7 @@ export default function Advent() {
         <span style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
       </div>
 
-      {over && <div className="banner accent">Your two weeks are done. Look back over each day above, then hide the tab when you&apos;re ready.</div>}
+      {over && <div className="banner accent">Your two weeks are done. Look back over each day above. The tab stays here until you hide it.</div>}
 
       {SECTIONS.map((sec) => (
         <section key={sec}>
@@ -344,7 +344,7 @@ export default function Advent() {
       <Times state={state} />
 
       <div className="advent-foot">
-        <p className="small muted">This tab is here from 30 November to 13 December. Ticks here are saved in Habits, Tasks and your check-in, so nothing is lost when it goes.</p>
+        <p className="small muted">Your promises run from 30 November to 13 December, and the tab stays until you hide it. Ticks here are saved in Habits, Tasks and your check-in, so nothing is lost if you hide it.</p>
         <button className="btn small" onClick={() => update((s) => ({ ...s, advent: { ...s.advent, hidden: !s.advent.hidden } }))}>
           {state.advent.hidden ? "Show Advent in the tab bar" : "Hide Advent from the tab bar"}
         </button>

@@ -14,7 +14,7 @@ const TABS = [
   { href: "/more", label: "More", icon: "M5 12h.01M12 12h.01M19 12h.01", match: ["/more", "/calendar", "/checkin", "/settings"] },
 ];
 
-// Temporary: shown only 30 Nov – 13 Dec (see src/lib/advent.ts).
+// Shown from 30 Nov until hidden from the Advent tab (see src/lib/advent.ts).
 const ADVENT_TAB = { href: "/advent", label: "Advent", icon: "M9 10h6v11H9zM12 3c1.6 1.9 1.6 3.6 0 4.8-1.6-1.2-1.6-2.9 0-4.8z", match: ["/advent"] };
 
 export default function Nav() {
