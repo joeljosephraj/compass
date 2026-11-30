@@ -64,6 +64,7 @@ export interface CheckIn {
   wentWell: string;
   fellShort: string;
   tomorrow: string;
+  /** When the check-in was finished. Empty while it's only a draft (e.g. attendance marked from the Advent tab). */
   savedAt: string;
 }
 
@@ -75,6 +76,8 @@ export interface Task {
   notes?: string;
   due?: string; // YYYY-MM-DD
   important?: boolean;
+  /** Day (YYYY-MM-DD) this was picked as one of the day's 3 must-dos. */
+  mustDo?: string;
   status: TaskStatus;
   /** Where it came from: added in the app, or sent by Claude through claude-tasks.json. */
   source: "me" | "claude";
@@ -128,4 +131,15 @@ export interface AppState {
   habitLog: Record<string, Record<string, HabitMark>>;
   habitNotes: Record<string, Record<string, string>>;
   oneOffs: OneOffEvent[];
+  advent: AdventSettings;
+}
+
+/** Settings for the temporary Advent tab (see src/lib/advent.ts). */
+export interface AdventSettings {
+  /** "HH:MM" targets shown next to the timed promises. */
+  wakeAt?: string;
+  deskCloseAt?: string;
+  lightsOutAt?: string;
+  /** Hide the tab from the bottom bar (it stays reachable from More). */
+  hidden?: boolean;
 }

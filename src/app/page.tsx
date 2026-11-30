@@ -11,6 +11,8 @@ import PracticeList from "@/components/PracticeList";
 import Timeline from "@/components/Timeline";
 import { buildTimeline } from "@/lib/timeline";
 import { importClaudeTasks, isOpen, setTaskStatus } from "@/lib/tasks";
+import { isCheckedIn } from "@/lib/attendance";
+import AdventBanner from "@/components/AdventBanner";
 
 function greeting(h: number) {
   if (h < 5) return "Still up";
@@ -75,11 +77,11 @@ export default function Today() {
   const overdue = open.filter((d) => new Date(d.due) < now);
   const soon = open.filter((d) => new Date(d.due) >= now && new Date(d.due) <= weekAhead);
   const catchUp = state.catchUp.filter((c) => !c.done);
-  const checkedIn = Boolean(state.checkins[today]);
+  const checkedIn = isCheckedIn(state.checkins[today]);
   const focus = state.focus[today] ?? "";
   const suggestion = suggestFocus(state, now, day);
   const todaysTasks = state.tasks
-    .filter((t) => isOpen(t) && ((t.due && t.due <= today) || t.status === "partial"))
+    .filter((t) => isOpen(t) && ((t.due && t.due <= today) || t.status === "partial" || t.mustDo === today))
     .sort((a, b) => Number(Boolean(b.important)) - Number(Boolean(a.important)) || (a.due ?? "").localeCompare(b.due ?? ""));
   const firstRun = state.feeds.length === 0 && state.classes.length === 0 && state.deadlines.length === 0;
 
@@ -101,6 +103,8 @@ export default function Today() {
         {!lit.fasting && lit.abstinence && <span className="pill warn">Abstain from meat</span>}
         {lit.fridayPenance && <span className="pill">Friday penance</span>}
       </div>
+
+      <AdventBanner state={state} today={today} />
 
       {firstRun && (
         <div className="banner accent">
