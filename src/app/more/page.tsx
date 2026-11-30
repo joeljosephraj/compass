@@ -17,7 +17,7 @@ export default function More() {
   // Advent link, so the tab can still be reached (and shown again) after it's hidden.
   const links =
     today >= ADVENT_START
-      ? [{ href: "/advent", title: "Advent promises", desc: "Your daily Advent checklist, 30 Nov to 13 Dec" }, ...LINKS]
+      ? [{ href: "/advent", title: "Advent promises", desc: "Your daily Advent checklist, 30 Nov to Christmas Eve" }, ...LINKS]
       : LINKS;
   return (
     <>

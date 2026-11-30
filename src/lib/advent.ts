@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Temporary Advent tab (30 Nov – 13 Dec 2026).
+ * Temporary Advent tab (30 Nov – 24 Dec 2026).
  *
  * Every promise either links to data Compass already keeps (a prayer practice, a habit, tasks,
  * class attendance) or, if nothing fits, is stored in the habit log under an "advent:" id. Nothing
@@ -19,7 +19,7 @@ import { firstSundayOfAdvent } from "./liturgy";
 import type { AdventSettings, AppState, CalEvent, Habit, HabitMark, Practice, Task } from "./types";
 
 export const ADVENT_START = "2026-11-30";
-export const ADVENT_END = "2026-12-13";
+export const ADVENT_END = "2026-12-24";
 
 export function inAdventWindow(today: string) {
   return today >= ADVENT_START && today <= ADVENT_END;
@@ -200,7 +200,7 @@ export function adventWeekName(day: Date): string {
   return ["", "First week of Advent", "Second week of Advent", "Third week of Advent", "Fourth week of Advent"][candlesLit(day)] ?? "Advent";
 }
 
-/** A short line of Advent Scripture for each of the 14 days. */
+/** A short line of Advent Scripture for each day, 30 Nov to 24 Dec. */
 export const VERSES: { text: string; ref: string }[] = [
   { text: "Stay awake, for you do not know on what day your Lord is coming.", ref: "Matthew 24:42" },
   { text: "Come, let us walk in the light of the Lord.", ref: "Isaiah 2:5" },
@@ -216,4 +216,15 @@ export const VERSES: { text: string; ref: string }[] = [
   { text: "I am the Lord your God, who teaches you what is good for you.", ref: "Isaiah 48:17" },
   { text: "Repent, for the kingdom of heaven is at hand.", ref: "Matthew 3:2" },
   { text: "Rejoice in the Lord always. The Lord is near.", ref: "Philippians 4:4–5" },
+  { text: "Comfort, comfort my people, says your God.", ref: "Isaiah 40:1" },
+  { text: "Let the earth open and salvation bud forth.", ref: "Isaiah 45:8" },
+  { text: "Make me know your ways, O Lord; teach me your paths.", ref: "Psalm 25:4" },
+  { text: "The people who walked in darkness have seen a great light.", ref: "Isaiah 9:2" },
+  { text: "You shall call his name Jesus, for he will save his people from their sins.", ref: "Matthew 1:21" },
+  { text: "Blessed is she who believed.", ref: "Luke 1:45" },
+  { text: "The virgin shall conceive and bear a son, and his name shall be Emmanuel.", ref: "Isaiah 7:14" },
+  { text: "Lift up your heads, O gates, that the King of glory may come in.", ref: "Psalm 24:7" },
+  { text: "My soul magnifies the Lord, and my spirit rejoices in God my Saviour.", ref: "Luke 1:46–47" },
+  { text: "The dawn from on high shall break upon us.", ref: "Luke 1:78" },
+  { text: "Amen. Come, Lord Jesus!", ref: "Revelation 22:20" },
 ];

@@ -58,10 +58,10 @@ function Wreath({ lit }: { lit: number }) {
   );
 }
 
-/** One small candle per day of the fortnight. The flame grows with how many promises you kept. */
+/** One small candle per day until Christmas Eve. The flame grows with how many promises you kept. */
 function DayCandles({ state, selected, today, onPick }: { state: AppState; selected: string; today: string; onPick: (k: string) => void }) {
   return (
-    <div className="daycandles" role="group" aria-label="Your fortnight">
+    <div className="daycandles" role="group" aria-label="Your days of Advent">
       {adventDays().map((k) => {
         const { done, total } = dayScore(state, k);
         const f = total ? done / total : 0;
@@ -311,7 +311,7 @@ export default function Advent() {
         <div style={{ textAlign: "center", flex: 1 }}>
           <div style={{ fontWeight: 600 }}>{isToday ? "Today" : fmtDay(day)}</div>
           <div className="small muted">
-            Day {idx + 1} of 14 · {done} of {total} kept
+            Day {idx + 1} of {adventDays().length} · {done} of {total} kept
           </div>
         </div>
         <button className="btn ghost" aria-label="Next day" disabled={sel >= latest} onClick={() => setPicked(dayKey(addDays(day, 1)))}>›</button>
@@ -320,7 +320,7 @@ export default function Advent() {
         <span style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
       </div>
 
-      {over && <div className="banner accent">Your two weeks are done. Look back over each day above. The tab stays here until you hide it.</div>}
+      {over && <div className="banner accent">Advent is complete. Happy Christmas! Look back over each day above. The tab stays here until you hide it.</div>}
 
       {SECTIONS.map((sec) => (
         <section key={sec}>
@@ -344,7 +344,7 @@ export default function Advent() {
       <Times state={state} />
 
       <div className="advent-foot">
-        <p className="small muted">Your promises run from 30 November to 13 December, and the tab stays until you hide it. Ticks here are saved in Habits, Tasks and your check-in, so nothing is lost if you hide it.</p>
+        <p className="small muted">Your promises run from 30 November to Christmas Eve, and the tab stays until you hide it. Ticks here are saved in Habits, Tasks and your check-in, so nothing is lost if you hide it.</p>
         <button className="btn small" onClick={() => update((s) => ({ ...s, advent: { ...s.advent, hidden: !s.advent.hidden } }))}>
           {state.advent.hidden ? "Show Advent in the tab bar" : "Hide Advent from the tab bar"}
         </button>

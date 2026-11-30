@@ -167,11 +167,11 @@ body:has(.advent) .tab.active {
   }
 }
 
-/* The fortnight as a row of small candles */
+/* The whole of Advent as rows of small candles */
 .daycandles {
   display: grid;
-  grid-template-columns: repeat(14, 1fr);
-  gap: 3px;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 6px 3px;
   margin-top: 14px;
 }
 .daycandle {
