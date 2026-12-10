@@ -1,0 +1,369 @@
+/* Reset page: dark by default (most use is at night), soft warm colours, nothing red or alarming. */
+html:has(.reset-root) {
+  --bg: #16151a;
+  --surface: #201e25;
+  --surface-2: #2a2730;
+  --text: #ece6dc;
+  --muted: #a39b90;
+  --border: #34303a;
+  --accent: #e3b273;
+  --accent-soft: #3a3024;
+  --good: #9fc9a0;
+  --good-soft: #233026;
+  --warn: #e3b273;
+  --warn-soft: #3a3024;
+  --bad: #c9a6d8;
+  --bad-soft: #2e2636;
+  --shadow: none;
+  color-scheme: dark;
+  background: var(--bg);
+}
+
+.reset-root {
+  --win: #e0a75e;
+  --slip: #8e8aa6;
+  min-height: calc(100dvh - 140px);
+  display: flex;
+  flex-direction: column;
+}
+.reset-root.blurred > * {
+  filter: blur(18px);
+  pointer-events: none;
+  user-select: none;
+}
+.reset-root h1 {
+  font-size: 1.5rem;
+}
+
+/* Lock */
+.rs-lock {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding-top: 12px;
+}
+.rs-dots {
+  display: flex;
+  gap: 14px;
+  height: 18px;
+}
+.rs-dots span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+}
+.rs-dots span.on {
+  background: var(--text);
+  border-color: var(--text);
+}
+.rs-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 76px);
+  gap: 14px;
+}
+.rs-keypad button {
+  height: 76px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.6rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.rs-keypad button.plain {
+  background: transparent;
+  border-color: transparent;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.rs-keypad button:active {
+  background: var(--surface-2);
+}
+
+/* Main screen */
+.rs-big {
+  flex: 1;
+  min-height: 52dvh;
+  width: 100%;
+  border: none;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #3b3026, #2a2430);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.rs-big:active {
+  background: linear-gradient(160deg, #4a3b2d, #342c3b);
+}
+.rs-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 6px;
+  margin-top: 14px;
+}
+.rs-links button,
+.rs-back {
+  font: inherit;
+  font-size: 0.92rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  padding: 10px 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.rs-back {
+  padding-left: 0;
+  align-self: flex-start;
+}
+.rs-note {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+/* Tags */
+.rs-tags {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0;
+}
+.rs-tag {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-align: center;
+  touch-action: manipulation;
+}
+.rs-tag.on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.rs-actions {
+  display: flex;
+  gap: 10px;
+  position: sticky;
+  bottom: calc(env(safe-area-inset-bottom) + 76px);
+  padding: 8px 0;
+  background: var(--bg);
+}
+.rs-actions > * {
+  flex: 1;
+  min-height: 56px;
+  font-size: 1.05rem;
+}
+.reset-root .btn.primary {
+  color: #1d1812;
+}
+
+/* Action card */
+.rs-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rs-why {
+  color: var(--muted);
+  font-style: italic;
+}
+.rs-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.rs-step {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.rs-evidence {
+  color: var(--good);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+.rs-prayer {
+  font-size: 1.05rem;
+}
+.rs-verse {
+  font-size: 0.9rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.rs-timer {
+  text-align: center;
+  font-size: 2.6rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  margin: 14px 0 4px;
+}
+.rs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.rs-stack .btn {
+  min-height: 56px;
+  font-size: 1.05rem;
+}
+.rs-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+.rs-center .big {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+/* Choice chips (check-in, settings) */
+.rs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rs-chips .rs-tag {
+  min-height: 48px;
+  padding: 8px 16px;
+}
+
+/* Patterns */
+.rs-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 120px;
+  border-bottom: 1px solid var(--border);
+}
+.rs-bargroup {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+}
+.rs-bar {
+  width: 40%;
+  max-width: 14px;
+  border-radius: 4px 4px 0 0;
+  min-height: 0;
+}
+.rs-bar.win {
+  background: var(--win);
+}
+.rs-bar.slip {
+  background: var(--slip);
+}
+.rs-axis {
+  display: flex;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.rs-axis span {
+  flex: 1;
+  text-align: center;
+}
+.rs-legend {
+  display: flex;
+  gap: 14px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.rs-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 5px;
+}
+.rs-hrow {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 36px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  padding: 4px 0;
+}
+.rs-hbar {
+  height: 10px;
+  border-radius: 0 4px 4px 0;
+}
+.rs-hrow .n {
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.rs-stat {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* Plan editor */
+.rs-edit + .rs-edit {
+  border-top: 1px solid var(--border);
+}
+.rs-edit {
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rs-minichips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.rs-minichips button {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.rs-minichips button.on {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
