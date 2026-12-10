@@ -428,6 +428,18 @@ label.field > textarea {
 .tab.active {
   color: var(--accent);
 }
+.tab {
+  position: relative;
+}
+.tab-dot {
+  position: absolute;
+  top: 4px;
+  left: calc(50% + 9px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
 
 .header-row {
   display: flex;

@@ -8,6 +8,7 @@ A personal assistant web app for study, prayer and daily life. It installs to yo
 - **Deadlines**: add coursework, break it into small steps, pick up due dates found in your Brightspace calendar, and deal with anything overdue.
 - **Calendar**: the next 14 days from your connected calendars (Outlook, Brightspace, Google) plus classes you add by hand.
 - **Check-in**: a 2-minute evening examen. Mark which classes you went to (missed ones go on a catch-up list), tick off prayers, and set tomorrow's one thing.
+- **Reset**: a PIN-locked page for quick check-ins when you feel a pull, with one action and a 5-minute timer, plus patterns over time. Its data is encrypted with the PIN and kept on this device only (not in the Setup backup; export it from Reset's own settings).
 - **Setup**: connect calendars, add weekly classes, edit your prayer practices, back up your data.
 
 Data is stored on your device (browser storage). Use Setup, then Download backup, to keep a copy.

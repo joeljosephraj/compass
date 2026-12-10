@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import { useAppState, useNow } from "@/lib/store";
+import { useVaultMeta } from "@/lib/reset/vault";
 import { dayKey, logicalDay } from "@/lib/dates";
 import { showAdventTab } from "@/lib/advent";
 
@@ -14,6 +16,9 @@ const TABS = [
   { href: "/more", label: "More", icon: "M5 12h.01M12 12h.01M19 12h.01", match: ["/more", "/calendar", "/checkin", "/settings"] },
 ];
 
+// Neutral name and icon on purpose (see src/app/reset).
+const RESET_TAB = { href: "/reset", label: "Reset", icon: "M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4", match: ["/reset"] };
+
 // Shown from 30 Nov until hidden from the Advent tab (see src/lib/advent.ts).
 const ADVENT_TAB = { href: "/advent", label: "Advent", icon: "M9 10h6v11H9zM12 3c1.6 1.9 1.6 3.6 0 4.8-1.6-1.2-1.6-2.9 0-4.8z", match: ["/advent"] };
 
@@ -21,7 +26,25 @@ export default function Nav() {
   const path = usePathname();
   const state = useAppState();
   const now = useNow();
-  const tabs = now && showAdventTab(state, dayKey(logicalDay(now))) ? [...TABS.slice(0, 4), ADVENT_TAB, TABS[4]] : TABS;
+  const meta = useVaultMeta();
+  const base = [...TABS.slice(0, 4), RESET_TAB, TABS[4]];
+  const tabs = now && showAdventTab(state, dayKey(logicalDay(now))) ? [...base.slice(0, 4), ADVENT_TAB, ...base.slice(4)] : base;
+
+  // Night check-in reminder: a dot on the tab, plus a notification that says only "Check-in".
+  const today = now ? dayKey(now) : "";
+  const hhmm = now ? `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}` : "";
+  const checkinDue = Boolean(meta?.reminder.on && now && hhmm >= meta.reminder.time && meta.lastCheckin !== today);
+  useEffect(() => {
+    if (!checkinDue || !("Notification" in window) || Notification.permission !== "granted") return;
+    if (localStorage.getItem("compass:reset:notified") === today) return;
+    localStorage.setItem("compass:reset:notified", today);
+    const opts = { tag: "checkin", data: { url: "/reset" } };
+    navigator.serviceWorker?.getRegistration().then((r) => {
+        if (r) return r.showNotification("Check-in", opts);
+        new Notification("Check-in", opts);
+      }).catch(() => {});
+  }, [checkinDue, today]);
+
   return (
     <nav className="tabbar" aria-label="Main">
       {tabs.map((t) => {
@@ -32,6 +55,7 @@ export default function Nav() {
               <path d={t.icon} />
             </svg>
             <span>{t.label}</span>
+            {t.href === "/reset" && checkinDue && <i className="tab-dot" aria-hidden="true" />}
           </Link>
         );
       })}
